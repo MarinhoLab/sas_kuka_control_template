@@ -20,7 +20,7 @@ Run
 ```commandline
 mkdir -p ~/sas_tutorial_workspace/docker/sas_kuka_control_template/simulation_demo_v2
 cd ~/sas_tutorial_workspace/docker/sas_kuka_control_template/simulation_demo_v2
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/simulation_demo_v2/compose.yml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/coppeliasim/simulation_demo_v2/compose.yml
 
 xhost +local:root
 docker compose up
@@ -55,7 +55,7 @@ docker compose up
 > Refer to the vendor for complete instructions. 
 
 > [!IMPORTANT]
-> This [App](https://github.com/MarinhoLab/sas_robot_driver_kuka/blob/main/teaching_pendant_app/MM_FRI_RobotApp.java) must be running in the Sunrise Cabinet.
+> This [App](https://github.com/MarinhoLab/sas_robot_driver_kuka/blob/jazzy/teaching_pendant_app/MM_FRI_RobotApp.java) must be running in the Sunrise Cabinet.
 > The App expects the controlling computer's interface IP address to be `192.170.10.12`.
 > Note that the KUKA interface IP address is usually `192.170.10.2`.
 > The expected control computer IP address can be changed in the App, via the link above.
@@ -70,41 +70,7 @@ Run
 ```commandline
 mkdir -p ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_and_simulation_v2_demo
 cd ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_and_simulation_v2_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/robot_and_simulation_v2_demo/compose.yml
-
-xhost +local:root
-docker compose up
-```
-
-
-## Deprecated
-
-Simulation using CoppeliaSim with `zmq` is deprecated.
-
-### Deprecated simulation
-
-Run
-
-```commandline
-mkdir -p ~/sas_tutorial_workspace/docker/sas_kuka_control_template/simulation_demo
-cd ~/sas_tutorial_workspace/docker/sas_kuka_control_template/simulation_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/simulation_demo/compose.yml
-
-xhost +local:root
-docker compose up
-```
-
-### Deprecated real robot and simulation
-
-> [!IMPORTANT]
-> Consider all information given for the simulation and real robot demos.
-
-Run
-
-```commandline
-mkdir -p ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_and_simulation_demo
-cd ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_and_simulation_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/robot_and_simulation_demo/compose.yml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/coppeliasim/robot_and_simulation_v2_demo/compose.yml
 
 xhost +local:root
 docker compose up
