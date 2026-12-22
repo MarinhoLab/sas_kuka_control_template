@@ -6,7 +6,10 @@
 # Robot naming convention (used for the node name, the config key, the driver
 # provider/topic prefix and the `robot_topic_name` of the client nodes):
 #   kuka_1     - the real robot
-#   kuka_sim_1 - the simulated robot
+#   kuka_sim_1 - the simulated robot (Gazebo)
+#
+# In CoppeliaSim, the robot is `sas_robot_driver_coppeliasim/LBR_iiwa_14_R820`,
+# because its topics have the name that the robot has in the scene.
 #
 # The `kuka_1` block configures the `sas_robot_driver_kuka_node` started by
 # `sas_robot_driver_kuka/robot_launch.py` (see that package for the full
@@ -28,6 +31,11 @@ sas_kuka_control_template_joint_interface_example:
 sas_kuka_control_template_joint_interface_example_py:
   ros__parameters:
     robot_topic_name: "kuka_sim_1"
+
+# joint_interface_example.py (simulation_v2_example_py_launch.py with this as `name`, in docker/coppeliasim)
+sas_kuka_control_template_coppeliasim_joint_interface_example_py:
+  ros__parameters:
+    robot_topic_name: "sas_robot_driver_coppeliasim/LBR_iiwa_14_R820"
 
 # kinematic_control.py (simulation_v2_kinematic_control_py_launch.py)
 sas_kuka_control_template_kinematic_control:

@@ -32,12 +32,17 @@ def generate_launch_description():
             'config_file',
             default_value=os.path.join(get_package_share_directory('sas_kuka_control_template'), 'config', 'config.yaml')
         ),
+        DeclareLaunchArgument(
+            'name',
+            default_value='sas_kuka_control_template_joint_interface_example_py',
+            description='Name of the node, and of its parameters in the configuration file'
+        ),
         Node(
             package='sas_kuka_control_template',
             executable='joint_interface_example.py',
             output='screen',
             emulate_tty=True,
-            name='sas_kuka_control_template_joint_interface_example_py',
+            name=LaunchConfiguration('name'),
             parameters=[config_file]
         )
     ])

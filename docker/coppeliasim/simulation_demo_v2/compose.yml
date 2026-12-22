@@ -8,7 +8,8 @@ services:
       - sas-kuka-control-template-repo-data:/root/sas_tutorial_workspace/src/sas_kuka_control_template/
     command: /bin/bash -c "
       ros2 launch sas_kuka_control_template \
-      simulation_v2_example_py_launch.py"
+      simulation_v2_example_py_launch.py \
+      name:=sas_kuka_control_template_coppeliasim_joint_interface_example_py"
 
   coppeliasim:
     image: murilomarinho/coppeliasim:latest
