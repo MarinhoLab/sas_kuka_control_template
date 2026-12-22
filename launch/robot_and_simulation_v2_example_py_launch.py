@@ -46,7 +46,7 @@ def generate_launch_description():
         robot_example_py_launch,
         Node(
             package='topic_tools',
-            executable='relay_node',
+            executable='relay',
             name='kuka_1_relay',
             parameters=[config_file]
         ),

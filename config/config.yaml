@@ -44,10 +44,13 @@ sas_kuka_control_template_kinematic_control:
     xd_topic_name: "/frame_xd"
 
 # topic_tools relay (robot_and_simulation_v2_example_py_launch.py)
+# Sends the targets of the real robot to the robot in CoppeliaSim too, so that
+# the simulation follows the robot. Nothing goes from the simulation to the
+# robot.
 kuka_1_relay:
   ros__parameters:
-    input_topic: "/kuka_sim_1/set/target_joint_positions"
-    output_topic: "/kuka_1/set/target_joint_positions"
+    input_topic: "/kuka_1/set/target_joint_positions"
+    output_topic: "/sas_robot_driver_coppeliasim/LBR_iiwa_14_R820/set/target_joint_positions"
 
 # --- Gazebo simulation (docker/gazebo, with the launch files of sas_robot_driver_gazebo) ---
 
