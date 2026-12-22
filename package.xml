@@ -20,12 +20,10 @@
   <exec_depend>sas_common</exec_depend>
   <exec_depend>sas_core</exec_depend>
   <exec_depend>sas_robot_driver</exec_depend>
+  <exec_depend>topic_tools</exec_depend>
 
   <!-- dqrobotics (Python bindings used by installed scripts) has no rosdep
        key; it comes from PyPI `pip install dqrobotics`. -->
-
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
