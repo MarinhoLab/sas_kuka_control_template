@@ -40,3 +40,32 @@ kuka_1_relay:
   ros__parameters:
     input_topic: "/kuka_sim_1/set/target_joint_positions"
     output_topic: "/kuka_1/set/target_joint_positions"
+
+# --- Gazebo simulation (docker/gazebo, with the launch files of sas_robot_driver_gazebo) ---
+
+# sas_robot_driver_ros_gazebo_node (robot_driver_server_launch.py, name:=kuka_sim_1)
+#
+# `robot_name` is the prefix of the ROS topics. The names below it are those of
+# the Gazebo world `r820_world.sdf` and do not depend on the prefix.
+kuka_sim_1:
+  ros__parameters:
+    robot_name: "kuka_sim_1"
+    joint_names: ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"]
+    joint_positions_topic_prefix: "/model/r820/joint/"
+    joint_states_topic: "/world/r820_world/model/r820/model/r820_position_controller/model/r820/joint_state"
+    thread_sampling_time_sec: 0.002  # Robot thread is at 500 Hz
+
+# sas_object_server_gazebo_node (object_server_launch.py)
+sas_object_server_gazebo_node:
+  ros__parameters:
+    set_pose_service_name: "/world/r820_world/set_pose"
+    get_pose_topic_name: "/world/r820_world/pose/info"
+    entity_names: ["frame_x", "frame_xd"]
+    thread_sampling_time_sec: 0.01
+
+# sas_simulator_server_gazebo_node (simulator_server_launch.py)
+sas_simulator_server_gazebo_node:
+  ros__parameters:
+    service_name: "/world/r820_world/control"
+    thread_sampling_time_sec: 0.01
+    autostart: true
