@@ -1,6 +1,8 @@
 # Headless variant of compose.yml: runs the Gazebo server only (gz sim -s),
 # so no display, X11 or GPU is required.
 # Use:  docker compose -f docker/gazebo/compose-headless.yml up
+name: sas_kuka_control_template_gazebo # Not the name of this folder, which other packages have too
+
 services:
   gazebo:
     container_name: sas_kuka_control_template_gazebo

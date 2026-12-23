@@ -37,12 +37,6 @@ sas_kuka_control_template_coppeliasim_joint_interface_example_py:
   ros__parameters:
     robot_topic_name: "sas_robot_driver_coppeliasim/LBR_iiwa_14_R820"
 
-# kinematic_control.py (simulation_v2_kinematic_control_py_launch.py)
-sas_kuka_control_template_kinematic_control:
-  ros__parameters:
-    robot_topic_name: "kuka_sim_1"
-    xd_topic_name: "/frame_xd"
-
 # topic_tools relay (robot_and_simulation_v2_example_py_launch.py)
 # Sends the targets of the real robot to the robot in CoppeliaSim too, so that
 # the simulation follows the robot. Nothing goes from the simulation to the
