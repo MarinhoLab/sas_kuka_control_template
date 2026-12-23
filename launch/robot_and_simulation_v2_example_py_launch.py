@@ -15,8 +15,8 @@
 #    You should have received a copy of the GNU Lesser General Public License
 #    along with sas_kuka_control_template.  If not, see <https://www.gnu.org/licenses/>.
 
-"""This is a launch file that calls the two launch files and the example script to make the simulated robot
-move in CoppeliaSim. For more details, refer to the repository's README.md"""
+"""Moves the REAL robot, and sends the same joint targets to the robot in CoppeliaSim, which must already be running.
+For more details, refer to the repository's README.md"""
 
 import os
 
