@@ -26,6 +26,24 @@ xhost +local:root
 docker compose up
 ```
 
+The robot moves because of `scripts/joint_interface_example.py`. Its parameter `robot_topic_name` (default
+`kuka_sim_1`) is the topic prefix of the robot to move. `config/config.yaml` sets it for each launch file.
+
+### Simulation in Gazebo
+
+This needs a clone of this repository, because it uses `config/config.yaml`.
+
+```commandline
+git clone https://github.com/MarinhoLab/sas_kuka_control_template.git
+cd sas_kuka_control_template
+
+xhost +local:root
+docker compose -f docker/gazebo/compose.yml up
+```
+
+The simulated robot is `kuka_sim_1`. On a computer without a screen or GPU, use `docker/gazebo/compose-headless.yml`
+instead, without the `xhost` line.
+
 ### Real robot
 
 > [!CAUTION]

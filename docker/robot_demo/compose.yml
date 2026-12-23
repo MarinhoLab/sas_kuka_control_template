@@ -4,7 +4,7 @@ services:
     build: https://github.com/MarinhoLab/sas_kuka_control_template.git#main:docker/sas_kuka_control_template
     stop_signal: SIGINT
     stop_grace_period: 1m
-    network_mode: "host" # Reverse connection with UR robot
+    network_mode: "host" # FRI connection with the KUKA robot
     environment:
       - ROS_DOMAIN_ID
     cap_add:

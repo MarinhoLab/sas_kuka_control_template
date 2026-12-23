@@ -1,0 +1,7 @@
+# Test of this checkout, without a robot
+services:
+  sas_kuka_control_template:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: /bin/bash src/sas_kuka_control_template/docker/test.sh
