@@ -79,12 +79,19 @@ https://github.com/user-attachments/assets/8340a929-487e-4ed7-b256-809f769bc446
 
 1. Prepare the Sunrise Cabinet for the automatic mode. This takes a number of steps. Refer to the vendor for complete
    instructions.
-2. Set the IP address of this computer, on the interface that is connected to the robot, to `192.170.10.12`. The app in
-   the next step expects it, and you can change it there. The IP address of the KUKA interface is usually `192.170.10.2`.
-3. Run [this app](https://github.com/MarinhoLab/sas_robot_driver_kuka/blob/jazzy/teaching_pendant_app/MM_FRI_RobotApp.java)
-   in the Sunrise Cabinet.
+2. Install [this app](https://github.com/MarinhoLab/sas_robot_driver_kuka/blob/jazzy/teaching_pendant_app/MM_FRI_RobotApp.java)
+   in the Sunrise Cabinet. Do not start it yet.
+3. Set the IP address of this computer, on the interface that is connected to the robot, to `192.170.10.12`. The app
+   expects it, and you can change it there. The IP address of the KUKA interface is usually `192.170.10.2`.
+
+> [!IMPORTANT]
+> Start the app **during the countdown** of the demo, when about 5 seconds are left. The app waits 10 seconds for this
+> computer, and this computer waits only 1 second for the app. If one of them was too late, stop both and try again.
 
 ### Robot demo
+
+After a countdown of 10 seconds, every joint moves by up to 10 degrees to both sides of where it is, for about 50 seconds.
+Be sure that no joint is within 10 degrees of its limit.
 
 Run
 
@@ -93,12 +100,18 @@ mkdir -p ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_demo
 cd ~/sas_tutorial_workspace/docker/sas_kuka_control_template/robot_demo
 curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_kuka_control_template/refs/heads/main/docker/robot_demo/compose.yml
 
-docker compose up
+docker compose up --build
 ```
+
+Press `CTRL+C` to stop. During the countdown, this ends the demo before the robot moves. It does not replace the
+emergency stop.
+
+`--build` gets the latest version of the demo from GitHub. Without an internet connection, leave it out after the
+first time.
 
 ### Real robot and simulation
 
-The robot in CoppeliaSim gets the same joint targets as the real robot.
+This is the same movement of the real robot, and the robot in CoppeliaSim gets the same joint targets.
 
 Run
 

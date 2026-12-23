@@ -1,6 +1,7 @@
 services:
   sas_kuka_control_template:
     build: https://github.com/MarinhoLab/sas_kuka_control_template.git#main:docker/sas_kuka_control_template
+    init: true # CTRL+C also works while the launch file starts
     stop_signal: SIGINT
     stop_grace_period: 1m
     network_mode: "host" # FRI connection with the KUKA robot
@@ -13,11 +14,12 @@ services:
     ulimits:
       rtprio: 99 # PREEMPT_RT
       rttime: -1 # PREEMPT_RT
+    # `trap` ends the container with CTRL+C before the robot moves. Then `exec` is needed, so that CTRL+C reaches
+    # `ros2 launch` and it can stop the robot.
     command: /bin/bash -c "
-      cd /root/sas_tutorial_workspace/src/sas_kuka_control_template/docker/scripts
-      && chmod +x prepare_robot_demo.sh
-      && . ./prepare_robot_demo.sh
-      && ros2 launch sas_kuka_control_template robot_and_simulation_v2_example_py_launch.py"
+      trap 'exit 1' INT TERM
+      && . /root/sas_tutorial_workspace/src/sas_kuka_control_template/docker/scripts/prepare_robot_demo.sh
+      && exec ros2 launch sas_kuka_control_template robot_and_simulation_v2_example_py_launch.py"
 
   coppeliasim:
     image: murilomarinho/coppeliasim:latest

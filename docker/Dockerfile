@@ -1,4 +1,5 @@
-# For docker/compose.yml, which tests this checkout. The demos use docker/sas_kuka_control_template/Dockerfile.
+# For docker/robot_demo, and for docker/compose.yml, which tests this checkout.
+# The CoppeliaSim demos use docker/sas_kuka_control_template/Dockerfile.
 FROM ghcr.io/marinholab/sas-full:jazzy
 LABEL authors="murilomarinho"
 SHELL ["/bin/bash", "-c"]
